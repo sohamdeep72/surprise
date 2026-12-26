@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday, Shreyasi! ✨</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display, Plus Jakarta Sans & Caveat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        hand: ['"Caveat"', 'cursive'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FFFDF9',
+                            100: '#FDF7EE',
+                            200: '#F8ECDB',
+                        },
+                        blush: {
+                            50: '#FFF5F3',
+                            100: '#FCE7E3',
+                            200: '#F9CFC8',
+                            300: '#F2ADA3',
+                            400: '#E58A7E',
+                            500: '#D46A5E',
+                        },
+                        gold: {
+                            300: '#E8CFA6',
+                            400: '#D7B279',
+                            500: '#C49754',
+                            600: '#9F7436',
+                        }
+                    },
+                    boxShadow: {
+                        soft: '0 12px 30px -8px rgba(196, 151, 84, 0.22)',
+                        polaroid: '0 14px 32px -10px rgba(74, 52, 42, 0.16), 0 4px 10px -2px rgba(74, 52, 42, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Mobile-first touch & scroll optimizations */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            background-color: #FFFDF9;
+        }
+
+        /* Subtle polka dot paper texture */
+        .bg-paper {
+            background-image: radial-gradient(rgba(196, 151, 84, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Gold gradient text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #9F7436 0%, #D7B279 45%, #E58A7E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Floating petals / sparkles animation */
+        @keyframes petalDrift {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.65; }
+            50% { transform: translateY(-18px) rotate(14deg); opacity: 0.95; }
+        }
+        .animate-petal {
+            animation: petalDrift 7s ease-in-out infinite;
+        }
+
+        /* Polaroid hover lift & gentle tilt */
+        .polaroid-card {
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+        }
+        @media (hover: hover) {
+            .polaroid-card:hover {
+                transform: scale(1.04) rotate(0deg) !important;
+                box-shadow: 0 20px 35px -5px rgba(212, 163, 59, 0.25), 0 10px 15px -5px rgba(0, 0, 0, 0.1);
+                z-index: 20;
+            }
+        }
+        .polaroid-card:active {
+            transform: scale(0.98) !important;
+        }
+
+        /* 3D Flip Cards */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            inset: 0;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Candle Flame Animation & Clean Off State */
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 1; }
+            25% { transform: translateX(-50%) scale(1.06, 0.95) rotate(2deg); opacity: 0.92; }
+            50% { transform: translateX(-50%) scale(0.96, 1.08) rotate(-1deg); opacity: 1; }
+            75% { transform: translateX(-50%) scale(1.03, 0.97) rotate(3deg); opacity: 0.95; }
+        }
+        .candle-flame {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            width: 14px;
+            height: 22px;
+            background: radial-gradient(ellipse at bottom, #FFF8C4 0%, #FFB833 55%, #FF6B35 100%);
+            border-radius: 50% 50% 35% 35%;
+            box-shadow: 0 0 14px rgba(255, 184, 51, 0.85), 0 0 26px rgba(255, 107, 53, 0.45);
+            transform: translateX(-50%) scale(1);
+            transform-origin: bottom center;
+            opacity: 1;
+            animation: flicker 1.1s ease-in-out infinite;
+            transition: opacity 0.28s ease, transform 0.28s ease;
+            pointer-events: none;
+        }
+        .candle.out .candle-flame {
+            animation: none !important;
+            opacity: 0 !important;
+            transform: translateX(-50%) scale(0) !important;
+        }
+    </style>
+</head>
+<body class="bg-cream-50 bg-paper text-stone-700 font-sans antialiased selection:bg-blush-200 selection:text-stone-900">
+
+    <!-- Floating Quick-Edit / Customize Button -->
+    <button id="openEditorBtn" class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 bg-white/90 backdrop-blur-md border border-gold-300 text-gold-600 hover:bg-gold-300 hover:text-white p-3.5 sm:px-4 sm:py-3 rounded-full shadow-lg flex items-center gap-2 transition-all duration-300 group" aria-label="Customize website">
+        <i class="fa-solid fa-wand-magic-sparkles group-hover:rotate-12 transition-transform text-base sm:text-sm"></i>
+        <span class="text-sm font-medium hidden sm:inline">Customize</span>
+    </button>
+
+    <!-- Floating Background Music Player (Load your own MP3 in music/dilruba.mp3) -->
+    <audio id="bgMusic" loop preload="metadata">
+        <source src="music/dilruba.mp3" type="audio/mpeg">
+    </audio>
+    <button id="musicToggleBtn" type="button" class="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-40 bg-white/90 backdrop-blur-md border border-gold-300 text-gold-600 hover:bg-cream-100 pl-2.5 pr-4 py-2 rounded-full shadow-lg flex items-center gap-2.5 transition-all duration-300" aria-label="Play or pause song">
+        <span id="musicDisc" class="w-8 h-8 rounded-full bg-gradient-to-br from-blush-200 to-gold-300 text-white flex items-center justify-center shadow-sm">
+            <i id="musicIcon" class="fa-solid fa-play text-xs ml-0.5"></i>
+        </span>
+        <span class="text-left leading-tight">
+            <span class="block text-[10px] uppercase tracking-[0.15em] text-gold-500 font-semibold">Now Playing</span>
+            <span id="musicTitle" class="block text-xs font-serif italic text-stone-700 font-semibold">Dilruba</span>
+        </span>
+    </button>
+
+    <!-- Floating Top Navigation -->
+    <nav class="fixed top-0 inset-x-0 z-30 bg-cream-50/85 backdrop-blur-md border-b border-blush-100/70 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
+            <a href="#hero" class="font-serif italic text-lg sm:text-xl font-semibold text-gold-600 flex items-center gap-1.5 sm:gap-2">
+                <i class="fa-solid fa-sparkles text-blush-400 text-xs sm:text-sm"></i>
+                <span id="navBrand">Birthday Edition</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
+                <a href="#gallery" class="hover:text-gold-600 transition-colors">Snapshots</a>
+                <a href="#timeline" class="hover:text-gold-600 transition-colors">Moments</a>
+                <a href="#reasons" class="hover:text-gold-600 transition-colors">Little Things</a>
+                <a href="#cake" class="hover:text-gold-600 transition-colors">Make a Wish</a>
+            </div>
+
+            <button id="openLetterNavBtn" class="bg-blush-100 hover:bg-blush-200 text-gold-600 px-3.5 py-2 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5 sm:gap-2">
+                <i class="fa-regular fa-envelope"></i>
+                <span>Read Note</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 1. HERO BANNER -->
+    <section id="hero" class="relative min-h-[100svh] flex items-center justify-center pt-16 pb-14 px-5 overflow-hidden">
+        <!-- Soft Ambient Blobs -->
+        <div class="absolute top-16 left-6 w-56 h-56 sm:w-80 sm:h-80 bg-blush-200/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-6 w-60 h-60 sm:w-96 sm:h-96 bg-gold-300/30 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Decorative Floating Petals & Sparkles -->
+        <i class="fa-solid fa-spa text-blush-300/60 text-xl sm:text-2xl absolute top-28 left-[12%] animate-petal pointer-events-none"></i>
+        <i class="fa-solid fa-sparkles text-gold-400/70 text-lg sm:text-xl absolute top-40 right-[14%] animate-petal pointer-events-none" style="animation-delay: 1.5s;"></i>
+        <i class="fa-solid fa-heart text-blush-300/45 text-base sm:text-lg absolute bottom-28 left-[18%] animate-petal pointer-events-none" style="animation-delay: 2.5s;"></i>
+        <i class="fa-solid fa-star text-gold-300/70 text-sm absolute bottom-36 right-[16%] animate-petal pointer-events-none" style="animation-delay: 0.8s;"></i>
+
+        <div class="relative z-10 max-w-3xl mx-auto text-center">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-gold-300/70 text-gold-600 text-xs sm:text-sm font-medium tracking-wide uppercase mb-6 shadow-sm">
+                <i class="fa-solid fa-cake-candles text-blush-400"></i>
+                A little something for you
+            </span>
+
+            <h1 class="font-serif text-4xl sm:text-7xl font-bold leading-tight mb-5 sm:mb-6 text-stone-800">
+                Happy Birthday,<br>
+                <span id="herNameDisplay" class="italic text-gold-gradient">Shreyasi</span>
+            </h1>
+
+            <p id="heroSubtitle" class="text-sm sm:text-lg text-stone-600 max-w-xl mx-auto mb-8 sm:mb-10 leading-relaxed px-2">
+                To the one who quietly became my favorite part of every day—making the ordinary feel softer, warmer, and a little more magic.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full max-w-xs sm:max-w-none mx-auto">
+                <button id="celebrateBtn" class="w-full sm:w-auto justify-center bg-gradient-to-r from-gold-400 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-white px-7 py-3.5 rounded-full font-medium shadow-soft hover:shadow-lg transform hover:-translate-y-0.5 transition-all flex items-center gap-2 text-sm sm:text-base">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span>Pop Confetti</span>
+                </button>
+                <button id="openLetterHeroBtn" class="w-full sm:w-auto justify-center bg-white border border-gold-300 hover:bg-cream-100 text-gold-600 px-7 py-3.5 rounded-full font-medium shadow-sm transform hover:-translate-y-0.5 transition-all flex items-center gap-2 text-sm sm:text-base">
+                    <i class="fa-regular fa-envelope-open"></i>
+                    <span>Open Your Note</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. POLAROID PHOTO GALLERY -->
+    <section id="gallery" class="py-16 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+            <span class="text-gold-600 text-xs font-semibold uppercase tracking-[0.2em]">Captured Moments</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-stone-800 mt-2 mb-3">A Few Favorite Frames</h2>
+            <p class="text-sm sm:text-base text-stone-500">A little collection of moments worth keeping forever.</p>
+        </div>
+
+        <!-- Polaroid Grid -->
+        <div id="polaroidGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-12 px-2 max-w-sm sm:max-w-none mx-auto">
+            <!-- JS injects polaroid cards here -->
+        </div>
+    </section>
+
+    <!-- 3. OUR LITTLE MOMENTS TIMELINE -->
+    <section id="timeline" class="py-16 sm:py-24 px-4 sm:px-6 bg-cream-100/70 border-y border-blush-100">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center max-w-xl mx-auto mb-12 sm:mb-16">
+                <span class="text-gold-600 text-xs font-semibold uppercase tracking-[0.2em]">Looking Back</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-stone-800 mt-2 mb-3">Our Little Moments</h2>
+                <p class="text-sm sm:text-base text-stone-500">A few highlights that always make me smile when I think of them.</p>
+            </div>
+
+            <div class="relative space-y-6 sm:space-y-8 before:hidden sm:before:block before:absolute before:inset-y-2 before:left-1/2 before:-translate-x-1/2 before:w-px before:bg-gold-300/70">
+                <!-- Chapter 01 -->
+                <div class="relative sm:grid sm:grid-cols-2 sm:gap-10 items-center">
+                    <div class="bg-white p-6 rounded-2xl border border-blush-100 shadow-sm sm:text-right">
+                        <span class="text-xs font-semibold text-blush-400 uppercase tracking-wider">Chapter 01</span>
+                        <h3 class="font-serif text-xl font-semibold text-stone-800 mt-1">The First Easy Conversation</h3>
+                        <p class="text-sm text-stone-600 mt-2 leading-relaxed">When talking to you felt effortless right from the start, like we had already known each other for ages.</p>
+                    </div>
+                    <div class="hidden sm:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gold-400 border-4 border-cream-50 shadow"></div>
+                    <div class="hidden sm:block"></div>
+                </div>
+
+                <!-- Chapter 02 -->
+                <div class="relative sm:grid sm:grid-cols-2 sm:gap-10 items-center">
+                    <div class="hidden sm:block"></div>
+                    <div class="hidden sm:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-blush-400 border-4 border-cream-50 shadow"></div>
+                    <div class="bg-white p-6 rounded-2xl border border-blush-100 shadow-sm">
+                        <span class="text-xs font-semibold text-blush-400 uppercase tracking-wider">Chapter 02</span>
+                        <h3 class="font-serif text-xl font-semibold text-stone-800 mt-1">Waiting for Your Replies</h3>
+                        <p class="text-sm text-stone-600 mt-2 leading-relaxed">Whether it’s something serious or the silliest thing imaginable, seeing your name pop up on my screen is always the highlight.</p>
+                    </div>
+                </div>
+
+                <!-- Chapter 03 -->
+                <div class="relative sm:grid sm:grid-cols-2 sm:gap-10 items-center">
+                    <div class="bg-white p-6 rounded-2xl border border-blush-100 shadow-sm sm:text-right">
+                        <span class="text-xs font-semibold text-blush-400 uppercase tracking-wider">Chapter 03</span>
+                        <h3 class="font-serif text-xl font-semibold text-stone-800 mt-1">Late Night Convos</h3>
+                        <p class="text-sm text-stone-600 mt-2 leading-relaxed">When the world gets quiet and a quick text somehow turns into talking way past bedtime—the kind of hours I never regret losing sleep for.</p>
+                    </div>
+                    <div class="hidden sm:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gold-400 border-4 border-cream-50 shadow"></div>
+                    <div class="hidden sm:block"></div>
+                </div>
+
+                <!-- Chapter 04 -->
+                <div class="relative sm:grid sm:grid-cols-2 sm:gap-10 items-center">
+                    <div class="hidden sm:block"></div>
+                    <div class="hidden sm:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-blush-400 border-4 border-cream-50 shadow"></div>
+                    <div class="bg-white p-6 rounded-2xl border border-blush-100 shadow-sm">
+                        <span class="text-xs font-semibold text-blush-400 uppercase tracking-wider">Chapter 04</span>
+                        <h3 class="font-serif text-xl font-semibold text-stone-800 mt-1">Here & Now</h3>
+                        <p class="text-sm text-stone-600 mt-2 leading-relaxed">Celebrating another year of you—your warmth, your laugh, and this effortless closeness that makes every day feel a little brighter.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FLIP CARDS -->
+    <section id="reasons" class="py-16 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto">
+        <div class="text-center max-w-xl mx-auto mb-12 sm:mb-14">
+            <span class="text-gold-600 text-xs font-semibold uppercase tracking-[0.2em]">Tap to Flip</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-stone-800 mt-2 mb-3">Things I’m Soft For</h2>
+            <p class="text-sm sm:text-base text-stone-500">Tap any card to reveal a little note.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <!-- Card 1 -->
+            <div class="flip-card h-44 sm:h-48">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-white rounded-2xl border border-gold-300/60 shadow-sm flex flex-col items-center justify-center p-6 text-center">
+                        <span class="w-11 h-11 rounded-full bg-blush-50 text-blush-400 flex items-center justify-center mb-3"><i class="fa-solid fa-face-smile"></i></span>
+                        <p class="font-serif italic text-xl text-stone-800">01. Your Smile</p>
+                    </div>
+                    <div class="flip-card-back bg-gradient-to-br from-blush-100 to-cream-100 rounded-2xl border border-gold-300 flex items-center justify-center p-6 text-center">
+                        <p class="text-sm text-stone-700 leading-relaxed">It genuinely fixes the mood of an entire room without you even trying.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="flip-card h-44 sm:h-48">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-white rounded-2xl border border-gold-300/60 shadow-sm flex flex-col items-center justify-center p-6 text-center">
+                        <span class="w-11 h-11 rounded-full bg-cream-100 text-gold-500 flex items-center justify-center mb-3"><i class="fa-solid fa-mug-hot"></i></span>
+                        <p class="font-serif italic text-xl text-stone-800">02. Your Calm Energy</p>
+                    </div>
+                    <div class="flip-card-back bg-gradient-to-br from-cream-100 to-blush-50 rounded-2xl border border-gold-300 flex items-center justify-center p-6 text-center">
+                        <p class="text-sm text-stone-700 leading-relaxed">Even the busiest days feel lighter and softer after talking to you.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="flip-card h-44 sm:h-48">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-white rounded-2xl border border-gold-300/60 shadow-sm flex flex-col items-center justify-center p-6 text-center">
+                        <span class="w-11 h-11 rounded-full bg-blush-50 text-blush-400 flex items-center justify-center mb-3"><i class="fa-solid fa-sparkles"></i></span>
+                        <p class="font-serif italic text-xl text-stone-800">03. Your Effortless Style</p>
+                    </div>
+                    <div class="flip-card-back bg-gradient-to-br from-blush-100 to-cream-100 rounded-2xl border border-gold-300 flex items-center justify-center p-6 text-center">
+                        <p class="text-sm text-stone-700 leading-relaxed">Whether it’s a casual café afternoon or dressing up, you always look amazing.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="flip-card h-44 sm:h-48">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-white rounded-2xl border border-gold-300/60 shadow-sm flex flex-col items-center justify-center p-6 text-center">
+                        <span class="w-11 h-11 rounded-full bg-cream-100 text-gold-500 flex items-center justify-center mb-3"><i class="fa-solid fa-comment-dots"></i></span>
+                        <p class="font-serif italic text-xl text-stone-800">04. Our Random Talks</p>
+                    </div>
+                    <div class="flip-card-back bg-gradient-to-br from-cream-100 to-blush-50 rounded-2xl border border-gold-300 flex items-center justify-center p-6 text-center">
+                        <p class="text-sm text-stone-700 leading-relaxed">No topic is too silly or too deep—I always look forward to your texts.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="flip-card h-44 sm:h-48">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-white rounded-2xl border border-gold-300/60 shadow-sm flex flex-col items-center justify-center p-6 text-center">
+                        <span class="w-11 h-11 rounded-full bg-blush-50 text-blush-400 flex items-center justify-center mb-3"><i class="fa-solid fa-heart"></i></span>
+                        <p class="font-serif italic text-xl text-stone-800">05. Your Kindness</p>
+                    </div>
+                    <div class="flip-card-back bg-gradient-to-br from-blush-100 to-cream-100 rounded-2xl border border-gold-300 flex items-center justify-center p-6 text-center">
+                        <p class="text-sm text-stone-700 leading-relaxed">The gentle way you care about the people around you really stands out.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="flip-card h-44 sm:h-48">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front bg-white rounded-2xl border border-gold-300/60 shadow-sm flex flex-col items-center justify-center p-6 text-center">
+                        <span class="w-11 h-11 rounded-full bg-cream-100 text-gold-500 flex items-center justify-center mb-3"><i class="fa-solid fa-star"></i></span>
+                        <p class="font-serif italic text-xl text-stone-800">06. Just Being You</p>
+                    </div>
+                    <div class="flip-card-back bg-gradient-to-br from-cream-100 to-blush-50 rounded-2xl border border-gold-300 flex items-center justify-center p-6 text-center">
+                        <p class="text-sm text-stone-700 leading-relaxed">You have this rare way of staying on my mind long after the conversation ends. Never change a thing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. INTERACTIVE BIRTHDAY CAKE -->
+    <section id="cake" class="py-16 sm:py-24 px-4 sm:px-6 bg-cream-100/70 border-t border-blush-100">
+        <div class="max-w-xl mx-auto text-center">
+            <span class="text-gold-600 text-xs font-semibold uppercase tracking-[0.2em]">Birthday Ritual</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-stone-800 mt-2 mb-3">Make a Wish</h2>
+            <p class="text-sm sm:text-base text-stone-500 mb-12">Tap each candle individually to blow it out, or use the buttons below.</p>
+
+            <!-- Cake Visual -->
+            <div class="relative mx-auto w-64 sm:w-72 pt-10 pb-4 select-none">
+                <!-- Candles Row -->
+                <div class="flex justify-center gap-7 sm:gap-8 mb-1">
+                    <button type="button" class="candle relative w-3.5 h-12 bg-gradient-to-b from-blush-200 to-blush-400 rounded-t-sm cursor-pointer focus:outline-none" aria-label="Candle 1">
+                        <span class="candle-flame"></span>
+                        <span class="block w-0.5 h-2 bg-stone-700 mx-auto -mt-2"></span>
+                    </button>
+                    <button type="button" class="candle relative w-3.5 h-12 bg-gradient-to-b from-gold-300 to-gold-500 rounded-t-sm cursor-pointer focus:outline-none" aria-label="Candle 2">
+                        <span class="candle-flame"></span>
+                        <span class="block w-0.5 h-2 bg-stone-700 mx-auto -mt-2"></span>
+                    </button>
+                    <button type="button" class="candle relative w-3.5 h-12 bg-gradient-to-b from-blush-200 to-blush-400 rounded-t-sm cursor-pointer focus:outline-none" aria-label="Candle 3">
+                        <span class="candle-flame"></span>
+                        <span class="block w-0.5 h-2 bg-stone-700 mx-auto -mt-2"></span>
+                    </button>
+                    <button type="button" class="candle relative w-3.5 h-12 bg-gradient-to-b from-gold-300 to-gold-500 rounded-t-sm cursor-pointer focus:outline-none" aria-label="Candle 4">
+                        <span class="candle-flame"></span>
+                        <span class="block w-0.5 h-2 bg-stone-700 mx-auto -mt-2"></span>
+                    </button>
+                    <button type="button" class="candle relative w-3.5 h-12 bg-gradient-to-b from-blush-200 to-blush-400 rounded-t-sm cursor-pointer focus:outline-none" aria-label="Candle 5">
+                        <span class="candle-flame"></span>
+                        <span class="block w-0.5 h-2 bg-stone-700 mx-auto -mt-2"></span>
+                    </button>
+                </div>
+
+                <!-- Top Frosting Tier -->
+                <div class="mx-auto w-48 sm:w-52 h-12 bg-gradient-to-b from-blush-100 to-blush-200 rounded-t-2xl border border-blush-300/60 relative shadow-sm">
+                    <div class="absolute inset-x-0 -bottom-2 flex justify-around">
+                        <span class="w-5 h-5 bg-blush-100 rounded-full"></span>
+                        <span class="w-6 h-6 bg-blush-100 rounded-full"></span>
+                        <span class="w-5 h-5 bg-blush-100 rounded-full"></span>
+                        <span class="w-6 h-6 bg-blush-100 rounded-full"></span>
+                        <span class="w-5 h-5 bg-blush-100 rounded-full"></span>
+                    </div>
+                </div>
+
+                <!-- Bottom Cake Base -->
+                <div class="mx-auto w-56 sm:w-64 h-20 bg-gradient-to-b from-cream-50 to-cream-200 rounded-t-xl rounded-b-lg border border-gold-300/60 shadow-md flex items-center justify-center">
+                    <span class="font-hand text-2xl text-gold-600">Happy Birthday!</span>
+                </div>
+
+                <!-- Cake Stand Plate -->
+                <div class="mx-auto w-64 sm:w-72 h-3 bg-gradient-to-r from-gold-300 via-gold-400 to-gold-300 rounded-full shadow-sm mt-0.5"></div>
+            </div>
+
+            <!-- Wish Message Reveal -->
+            <div id="wishMessage" class="hidden mt-6 p-4 rounded-2xl bg-white border border-gold-300/80 shadow-sm text-stone-700 font-serif italic text-lg">
+                Wish locked in ✨ May this year bring you everything your heart is hoping for, Shreyasi.
+            </div>
+
+            <!-- Controls -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
+                <button id="blowAllBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-white font-medium shadow-soft hover:shadow-lg transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-wind"></i>
+                    <span>Blow Out Candles</span>
+                </button>
+                <button id="relightBtn" type="button" class="w-full sm:w-auto px-6 py-3 rounded-full bg-white border border-gold-300 text-gold-600 hover:bg-cream-100 font-medium shadow-sm transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-fire-flame-curved"></i>
+                    <span>Relight Candles</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-10 px-4 text-center text-sm text-stone-500 border-t border-blush-100 bg-cream-50">
+        <p class="font-serif italic text-base text-stone-700 mb-1">
+            Made with warmth for <span id="footerHerName">Shreyasi</span>
+        </p>
+        <p>— <span id="footerMyName">Sohamdeep</span> ✨</p>
+    </footer>
+
+    <!-- BIRTHDAY NOTE MODAL -->
+    <div id="letterModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-stone-900/50 backdrop-blur-sm">
+        <div class="relative w-full max-w-lg bg-cream-50 rounded-3xl shadow-2xl border border-gold-300/80 overflow-hidden transform transition-all">
+            <!-- Decorative top ribbon -->
+            <div class="h-2 bg-gradient-to-r from-blush-300 via-gold-400 to-blush-300"></div>
+
+            <button id="closeLetterBtn" class="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 rounded-full bg-white/90 hover:bg-blush-100 text-stone-500 hover:text-blush-500 flex items-center justify-center transition-colors shadow-sm" aria-label="Close note">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="p-6 sm:p-10 max-h-[82svh] overflow-y-auto overscroll-contain">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-gold-600">For You</span>
+                <h3 class="font-serif italic text-2xl sm:text-3xl font-bold text-stone-800 mt-1 mb-5">
+                    Dear <span id="letterHerName">Shreyasi</span>,
+                </h3>
+
+                <div id="letterBody" class="space-y-4 text-sm sm:text-base text-stone-600 leading-relaxed">
+                    <p>Happy Birthday! I wanted to put together a small corner of the internet just for you—somewhere to keep a few favorite snapshots and remind you how deeply appreciated you are.</p>
+                    <p>There’s something really effortless about the way you make ordinary days feel lighter. Whether it’s a quick tea break, random conversations, or just laughing at the smallest things, time with you is always the part of my day I look forward to most.</p>
+                    <p>I’m really glad our paths crossed the way they did. I hope this new year brings you soft mornings, warm evenings, and every good thing your heart is quietly wishing for.</p>
+                </div>
+
+                <div class="mt-7 pt-5 border-t border-gold-300/40 text-right">
+                    <p class="font-hand text-2xl text-gold-600">Always saving my favorite moments for you,</p>
+                    <p id="letterSignoff" class="font-serif font-semibold text-lg text-stone-800 mt-0.5">Sohamdeep</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK-CUSTOMIZE MODAL -->
+    <div id="editorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-stone-900/50 backdrop-blur-sm">
+        <div class="relative w-full max-w-md bg-white rounded-3xl shadow-2xl border border-gold-300/70 p-6 sm:p-7 max-h-[88svh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="font-serif text-xl font-bold text-stone-800 flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-gold-500"></i>
+                    Quick Customize
+                </h3>
+                <button id="closeEditorBtn" class="w-8 h-8 rounded-full bg-cream-100 text-stone-500 hover:text-stone-800 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4 text-sm">
+                <div>
+                    <label class="block font-medium text-stone-600 mb-1">Her Name</label>
+                    <input type="text" id="inputHerName" value="Shreyasi" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-gold-400">
+                </div>
+                <div>
+                    <label class="block font-medium text-stone-600 mb-1">Your Name</label>
+                    <input type="text" id="inputMyName" value="Sohamdeep" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-gold-400">
+                </div>
+                <div>
+                    <label class="block font-medium text-stone-600 mb-1">Hero Subtitle</label>
+                    <textarea id="inputSubtitle" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:outline-none focus:border-gold-400">To the one who quietly became my favorite part of every day—making the ordinary feel softer, warmer, and a little more magic.</textarea>
+                </div>
+                <button id="saveEditorBtn" class="w-full py-3 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 text-white font-medium shadow-soft hover:shadow-lg transition-all mt-2">
+                    Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Confetti Helper
+            function fireConfetti() {
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 75,
+                        spread: 70,
+                        origin: { y: 0.65 },
+                        colors: ['#D7B279', '#E58A7E', '#F9CFC8', '#FFFDF9', '#C49754']
+                    });
+                }
+            }
+            setTimeout(fireConfetti, 600);
+            document.getElementById('celebrateBtn').addEventListener('click', fireConfetti);
+
+            // 2. Polaroid Gallery Data (Replace `src` with your backend URLs or local paths like 'images/photo1.jpg')
+            const photos = [
+                {
+                    src: 'images/photo1.jpeg',
+                    caption: 'Just tea, a calm afternoon, and you looking this pretty',
+                    tag: 'SNAPSHOT 01',
+                    rotate: '-2deg'
+                },
+                {
+                    src: 'images/photo2.jpeg',
+                    caption: 'Honestly, yellow was made for you',
+                    tag: 'SNAPSHOT 02',
+                    rotate: '2deg'
+                },
+                {
+                    src: 'images/photo3.jpeg',
+                    caption: 'One of those simple days that just felt really good',
+                    tag: 'SNAPSHOT 03',
+                    rotate: '-1.5deg'
+                },
+                {
+                    src: 'images/photo4.jpeg',
+                    caption: 'Us, warm lights, and a moment I keep coming back to',
+                    tag: 'SNAPSHOT 04',
+                    rotate: '1.8deg'
+                },
+                {
+                    src: 'images/photo5.jpeg',
+                    caption: 'You didn’t even have to try—that glow says it all',
+                    tag: 'SNAPSHOT 05',
+                    rotate: '-2.2deg'
+                },
+                {
+                    src: 'images/photo6.jpeg',
+                    caption: 'My favorite smile, right up close',
+                    tag: 'SNAPSHOT 06',
+                    rotate: '1.5deg'
+                }
+            ];
+
+            const polaroidGrid = document.getElementById('polaroidGrid');
+
+            function renderGallery() {
+                polaroidGrid.innerHTML = '';
+                photos.forEach((photo, idx) => {
+                    const fallbackUrl = `https://placehold.co/600x700/FCE7E3/9F7436?text=Photo+${String(idx + 1).padStart(2, '0')}`;
+                    const card = document.createElement('div');
+                    card.className = 'polaroid-card bg-white p-3.5 pb-6 rounded-sm shadow-polaroid';
+                    card.style.transform = `rotate(${photo.rotate})`;
+                    card.innerHTML = `
+                        <div class="relative aspect-[4/5] w-full overflow-hidden bg-cream-100">
+                            <img src="${photo.src}" alt="${photo.caption}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackUrl}';" class="w-full h-full object-cover">
+                        </div>
+                        <div class="pt-4 text-center px-1">
+                            <p class="font-hand text-2xl text-stone-800 leading-snug">${photo.caption}</p>
+                            <p class="text-[10px] tracking-[0.22em] text-gold-500 font-semibold mt-1">${photo.tag}</p>
+                        </div>
+                    `;
+                    polaroidGrid.appendChild(card);
+                });
+            }
+
+            renderGallery();
+
+            // 3. Flip Cards
+            document.querySelectorAll('.flip-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    card.classList.toggle('flipped');
+                });
+            });
+
+            // 4. Birthday Cake Candles (Clean single-state logic)
+            const candleEls = Array.from(document.querySelectorAll('.candle'));
+            const wishMessage = document.getElementById('wishMessage');
+            const blowAllBtn = document.getElementById('blowAllBtn');
+            const relightBtn = document.getElementById('relightBtn');
+            let candleStates = candleEls.map(() => true); // true = lit, false = out
+
+            function syncCandles() {
+                candleEls.forEach((el, i) => {
+                    el.classList.toggle('out', !candleStates[i]);
+                });
+                const allOut = candleStates.every(state => !state);
+                if (allOut) {
+                    wishMessage.classList.remove('hidden');
+                } else {
+                    wishMessage.classList.add('hidden');
+                }
+            }
+
+            candleEls.forEach((el, i) => {
+                el.addEventListener('click', () => {
+                    candleStates[i] = !candleStates[i];
+                    syncCandles();
+                    if (candleStates.every(state => !state)) {
+                        fireConfetti();
+                    }
+                });
+            });
+
+            blowAllBtn.addEventListener('click', () => {
+                candleStates = candleStates.map(() => false);
+                syncCandles();
+                fireConfetti();
+            });
+
+            relightBtn.addEventListener('click', () => {
+                candleStates = candleStates.map(() => true);
+                syncCandles();
+            });
+
+            // 5. Birthday Note Modal
+            const letterModal = document.getElementById('letterModal');
+            const openLetter = () => {
+                letterModal.classList.remove('hidden');
+                letterModal.classList.add('flex');
+            };
+            const closeLetter = () => {
+                letterModal.classList.add('hidden');
+                letterModal.classList.remove('flex');
+            };
+            document.getElementById('openLetterNavBtn').addEventListener('click', openLetter);
+            document.getElementById('openLetterHeroBtn').addEventListener('click', openLetter);
+            document.getElementById('closeLetterBtn').addEventListener('click', closeLetter);
+            letterModal.addEventListener('click', (e) => {
+                if (e.target === letterModal) closeLetter();
+            });
+
+            // 6. Quick Customize Modal
+            const editorModal = document.getElementById('editorModal');
+            const openEditor = () => {
+                editorModal.classList.remove('hidden');
+                editorModal.classList.add('flex');
+            };
+            const closeEditor = () => {
+                editorModal.classList.add('hidden');
+                editorModal.classList.remove('flex');
+            };
+            document.getElementById('openEditorBtn').addEventListener('click', openEditor);
+            document.getElementById('closeEditorBtn').addEventListener('click', closeEditor);
+            editorModal.addEventListener('click', (e) => {
+                if (e.target === editorModal) closeEditor();
+            });
+
+            document.getElementById('saveEditorBtn').addEventListener('click', () => {
+                const herName = document.getElementById('inputHerName').value.trim() || 'Shreyasi';
+                const myName = document.getElementById('inputMyName').value.trim() || 'Sohamdeep';
+                const subtitle = document.getElementById('inputSubtitle').value.trim();
+
+                document.getElementById('herNameDisplay').textContent = herName;
+                document.getElementById('footerHerName').textContent = herName;
+                document.getElementById('letterHerName').textContent = herName;
+                document.getElementById('footerMyName').textContent = myName;
+                document.getElementById('letterSignoff').textContent = myName;
+                if (subtitle) {
+                    document.getElementById('heroSubtitle').textContent = subtitle;
+                }
+                closeEditor();
+            });
+
+            // 7. Background Music Player
+            const bgMusic = document.getElementById('bgMusic');
+            const musicToggleBtn = document.getElementById('musicToggleBtn');
+            const musicIcon = document.getElementById('musicIcon');
+            const musicDisc = document.getElementById('musicDisc');
+            let isPlaying = false;
+
+            musicToggleBtn.addEventListener('click', () => {
+                if (isPlaying) {
+                    bgMusic.pause();
+                    isPlaying = false;
+                    musicIcon.className = 'fa-solid fa-play text-xs ml-0.5';
+                    musicDisc.classList.remove('animate-spin');
+                } else {
+                    bgMusic.play().then(() => {
+                        isPlaying = true;
+                        musicIcon.className = 'fa-solid fa-pause text-xs';
+                        musicDisc.classList.add('animate-spin');
+                    }).catch(() => {
+                        // File not added yet or blocked by browser
+                        musicIcon.className = 'fa-solid fa-play text-xs ml-0.5';
+                        musicDisc.classList.remove('animate-spin');
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
